@@ -1,0 +1,1184 @@
+```html
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>আমাদের বিশেষ সারপ্রাইজ ✨</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* Base typography & soft pastel rose theme */
+    :root {
+      --bg-grad-1: #fff1f5;
+      --bg-grad-2: #ffe4e6;
+      --bg-grad-3: #fce7f3;
+      --accent: #e11d48;
+      --accent-soft: #fda4af;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', 'Inter', system-ui, sans-serif;
+      background: radial-gradient(circle at 15% 15%, var(--bg-grad-1), transparent 55%),
+                  radial-gradient(circle at 85% 20%, var(--bg-grad-3), transparent 50%),
+                  linear-gradient(160deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 55%, var(--bg-grad-3) 100%);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      color: #3f1d2b;
+    }
+
+    /* Glassmorphism surface */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 20px 50px -15px rgba(225, 29, 72, 0.16), 0 4px 16px -4px rgba(190, 24, 93, 0.08);
+    }
+
+    /* Shake animation for wrong passcode */
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      15% { transform: translateX(-10px) rotate(-1deg); }
+      30% { transform: translateX(10px) rotate(1deg); }
+      45% { transform: translateX(-8px); }
+      60% { transform: translateX(8px); }
+      75% { transform: translateX(-4px); }
+      90% { transform: translateX(4px); }
+    }
+    .animate-shake {
+      animation: shakeX 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    /* Bear paw cover transition */
+    .bear-paw {
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+      transform-origin: center bottom;
+    }
+    .bear-paw.hidden-paw {
+      transform: translateY(62px) scale(0.85);
+      opacity: 0;
+    }
+    .bear-paw.covering {
+      transform: translateY(0px) scale(1);
+      opacity: 1;
+    }
+
+    /* Floating balloons */
+    @keyframes floatBalloon {
+      0% {
+        transform: translateY(110vh) translateX(0) rotate(-3deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.85;
+      }
+      50% {
+        transform: translateY(45vh) translateX(18px) rotate(4deg);
+      }
+      90% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(-20vh) translateX(-14px) rotate(-4deg);
+        opacity: 0;
+      }
+    }
+    .balloon {
+      position: fixed;
+      bottom: -140px;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatBalloon var(--dur, 12s) linear infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* Floating hearts for virtual hug */
+    @keyframes riseHeart {
+      0% {
+        transform: translateY(0) scale(0.5) rotate(-10deg);
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-240px) scale(1.35) rotate(18deg);
+        opacity: 0;
+      }
+    }
+    .hug-heart {
+      position: absolute;
+      animation: riseHeart 1.8s ease-out forwards;
+      pointer-events: none;
+    }
+
+    /* Gentle pulse for hug bear */
+    @keyframes hugPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    .animate-hug-pulse {
+      animation: hugPulse 1.1s ease-in-out infinite;
+    }
+
+    /* Heart-shaped SVG clip for collage slots */
+    .heart-mask {
+      clip-path: path("M 100 185 C 100 185 12 126 12 62 C 12 28 38 8 66 8 C 84 8 95 19 100 31 C 105 19 116 8 134 8 C 162 8 188 28 188 62 C 188 126 100 185 100 185 Z");
+    }
+
+    /* Smooth view transitions */
+    .view-panel {
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+  </style>
+</head>
+<body class="relative flex flex-col items-center justify-center min-h-dvh p-3 sm:p-6">
+
+  <!-- Background Floating Balloons Container -->
+  <div id="balloonLayer" aria-hidden="true" class="fixed inset-0 overflow-hidden pointer-events-none z-0"></div>
+
+  <!-- Top Utility Bar -->
+  <header class="relative z-20 w-full max-w-4xl flex items-center justify-between mb-4 px-1">
+    <div class="flex items-center gap-2">
+      <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-rose-100 text-rose-600 shadow-sm">💗</span>
+      <div>
+        <p class="text-xs sm:text-sm font-semibold text-rose-900/80 leading-tight">Forever &amp; Always</p>
+        <p id="headerSubtitle" class="text-[11px] text-rose-700/70">আমাদের ছোট্ট ভালোবাসার কোণা</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button
+        id="soundToggleBtn"
+        type="button"
+        aria-label="সাউন্ড চালু বা বন্ধ করুন"
+        class="glass-card px-3 py-2 rounded-full text-xs sm:text-sm font-medium text-rose-800 hover:bg-white transition flex items-center gap-1.5"
+      >
+        <span id="soundIcon">🔊</span>
+        <span id="soundLabel" class="hidden sm:inline">সাউন্ড অন</span>
+      </button>
+
+      <button
+        id="openSettingsBtn"
+        type="button"
+        class="glass-card px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium text-rose-800 hover:bg-white transition flex items-center gap-1.5"
+      >
+        <span>⚙️</span>
+        <span>সেটিংস</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="relative z-10 w-full max-w-4xl flex-1 flex items-center justify-center">
+
+    <!-- ==================== 1. PASSCODE LOCK SCREEN ==================== -->
+    <section id="lockScreen" class="view-panel w-full max-w-md glass-card rounded-3xl p-6 sm:p-8 text-center">
+      <!-- Animated SVG Bear -->
+      <div class="relative mx-auto w-40 h-36 mb-2 select-none">
+        <svg id="bearSvg" viewBox="0 0 200 180" class="w-full h-full drop-shadow-md">
+          <!-- Ears -->
+          <circle cx="44" cy="48" r="24" fill="#b47b56" />
+          <circle cx="44" cy="48" r="13" fill="#f3c6a5" />
+          <circle cx="156" cy="48" r="24" fill="#b47b56" />
+          <circle cx="156" cy="48" r="13" fill="#f3c6a5" />
+          <!-- Head -->
+          <ellipse cx="100" cy="100" rx="64" ry="56" fill="#c68b65" />
+          <!-- Blush -->
+          <ellipse id="blushL" cx="58" cy="116" rx="11" ry="6.5" fill="#fb7185" opacity="0.45" />
+          <ellipse id="blushR" cx="142" cy="116" rx="11" ry="6.5" fill="#fb7185" opacity="0.45" />
+          <!-- Eyes -->
+          <g id="bearEyes">
+            <circle cx="74" cy="94" r="8.5" fill="#2d1a12" />
+            <circle cx="77" cy="91" r="3" fill="#ffffff" />
+            <circle cx="126" cy="94" r="8.5" fill="#2d1a12" />
+            <circle cx="129" cy="91" r="3" fill="#ffffff" />
+          </g>
+          <!-- Wink / Sweat eyes for wrong passcode -->
+          <g id="bearWrongEyes" opacity="0">
+            <path d="M64 95 Q74 85 84 95" stroke="#2d1a12" stroke-width="4" fill="none" stroke-linecap="round" />
+            <path d="M116 95 Q126 105 136 95" stroke="#2d1a12" stroke-width="4" fill="none" stroke-linecap="round" />
+            <path d="M162 66 Q168 78 162 86 Q156 78 162 66 Z" fill="#38bdf8" />
+          </g>
+          <!-- Muzzle -->
+          <ellipse cx="100" cy="118" rx="25" ry="18" fill="#f7dec8" />
+          <ellipse cx="100" cy="111" rx="9" ry="6.5" fill="#3f1d2b" />
+          <!-- Mouth -->
+          <path id="bearMouth" d="M88 124 Q100 135 112 124" stroke="#3f1d2b" stroke-width="3.5" fill="none" stroke-linecap="round" />
+          <!-- Paws covering eyes when typing -->
+          <g id="bearPaws" class="bear-paw hidden-paw">
+            <ellipse cx="74" cy="94" rx="23" ry="20" fill="#b47b56" stroke="#9a6342" stroke-width="2" />
+            <ellipse cx="126" cy="94" rx="23" ry="20" fill="#b47b56" stroke="#9a6342" stroke-width="2" />
+          </g>
+        </svg>
+      </div>
+
+      <h1 class="text-2xl sm:text-3xl font-bold text-rose-950">পাসকোড দাও তো! 🔐</h1>
+      <p id="hintText" class="text-xs sm:text-sm text-rose-700/80 mt-1">হিন্ট: ডিফল্ট পাসকোড ১২৩৪ (সেটিংস থেকে বদলানো যাবে)</p>
+
+      <!-- 4-digit dots -->
+      <div id="dotsRow" class="flex items-center justify-center gap-3.5 my-5">
+        <span class="pass-dot w-4 h-4 rounded-full border-2 border-rose-400 bg-white transition-all duration-200"></span>
+        <span class="pass-dot w-4 h-4 rounded-full border-2 border-rose-400 bg-white transition-all duration-200"></span>
+        <span class="pass-dot w-4 h-4 rounded-full border-2 border-rose-400 bg-white transition-all duration-200"></span>
+        <span class="pass-dot w-4 h-4 rounded-full border-2 border-rose-400 bg-white transition-all duration-200"></span>
+      </div>
+
+      <!-- Feedback message -->
+      <p id="lockFeedback" class="min-h-[1.5rem] text-sm font-medium text-rose-600 mb-3"></p>
+
+      <!-- Keypad -->
+      <div id="keypad" class="grid grid-cols-3 gap-3 max-w-[270px] mx-auto">
+        <!-- Populated by JS for clean touch & keyboard support -->
+      </div>
+    </section>
+
+    <!-- ==================== 2. "I MADE SOMETHING SPECIAL" PROMPT ==================== -->
+    <section id="promptScreen" class="view-panel hidden w-full max-w-lg glass-card rounded-3xl p-7 sm:p-10 text-center relative overflow-hidden">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-100 text-rose-700 text-xs sm:text-sm font-semibold mb-4">
+        <span>✨</span>
+        <span>I made something special</span>
+      </div>
+
+      <h2 class="text-2xl sm:text-3xl font-bold text-rose-950 leading-snug">
+        তোমার জন্য একটা ছোট্ট সারপ্রাইজ বানিয়েছি, দেখবে? 🎁
+      </h2>
+      <p class="text-sm sm:text-base text-rose-800/75 mt-2">
+        ভেতরে আমাদের স্মৃতি, উইশ নোট আর ভার্চুয়াল হাগ অপেক্ষা করছে!
+      </p>
+
+      <p id="noFunnyMsg" class="min-h-[1.75rem] text-sm font-semibold text-rose-600 mt-4"></p>
+
+      <div id="promptArena" class="relative mt-5 min-h-[120px] flex flex-wrap items-center justify-center gap-4">
+        <button
+          id="yesBtn"
+          type="button"
+          class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-500 text-white font-bold text-base sm:text-lg shadow-lg shadow-rose-500/30 hover:scale-105 active:scale-95 transition"
+        >
+          হ্যাঁ, অবশ্যই! 💖
+        </button>
+
+        <button
+          id="noBtn"
+          type="button"
+          class="px-6 py-3 rounded-2xl bg-white/90 border border-rose-200 text-rose-700 font-semibold text-base shadow-sm transition-all duration-200"
+        >
+          না থাক 🙄
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 3. MAIN CELEBRATION VIEW ==================== -->
+    <section id="celebrationScreen" class="view-panel hidden w-full space-y-6 pb-8">
+
+      <!-- Hero & Virtual Hug Card -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-100/90 text-rose-700 text-xs font-semibold mb-2">
+          <span>🎉</span>
+          <span>Happy Anniversary / Special Day</span>
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-bold text-rose-950">
+          তোমাকে অনেক অনেক ভালোবাসি! 🧸💕
+        </h2>
+        <p class="text-sm sm:text-base text-rose-800/80 mt-1 max-w-xl mx-auto">
+          নিচে আমাদের ৪টি ছবির হার্ট গ্যালারি, উইশ নোট আর তোমার জন্য একটা ভার্চুয়াল হাগ আছে।
+        </p>
+
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+          <button
+            id="virtualHugBtn"
+            type="button"
+            class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-rose-600 text-white font-bold shadow-lg shadow-rose-500/30 hover:brightness-105 active:scale-95 transition flex items-center gap-2"
+          >
+            <span class="text-xl">🤗</span>
+            <span>ভার্চুয়াল হাগ দাও</span>
+          </button>
+
+          <button
+            id="lockAgainBtn"
+            type="button"
+            class="px-5 py-3.5 rounded-2xl bg-white/85 border border-rose-200 text-rose-800 font-semibold hover:bg-white transition flex items-center gap-2"
+          >
+            <span>🔒</span>
+            <span>লক করো</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Editable Anniversary / Wish Note Card -->
+      <div class="glass-card rounded-3xl p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="text-lg sm:text-xl font-bold text-rose-950 flex items-center gap-2">
+            <span>💌</span>
+            <span>অ্যানিভার্সারি / উইশ নোট</span>
+          </h3>
+          <span id="noteSavedBadge" class="text-xs font-medium text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">
+            সেভ করা আছে ✓
+          </span>
+        </div>
+
+        <textarea
+          id="wishNoteInput"
+          rows="4"
+          placeholder="এখানে তোমার মনের কথা বা অ্যানিভার্সারি উইশ লিখো..."
+          class="w-full rounded-2xl bg-white/80 border border-rose-200/80 p-4 text-sm sm:text-base text-rose-950 focus:outline-none focus:ring-2 focus:ring-rose-400 resize-y"
+        ></textarea>
+
+        <div class="mt-3 flex items-center justify-between gap-3">
+          <p class="text-xs text-rose-700/70">লিখলেই অটোমেটিক ব্রাউজারে সেভ হয়ে যাবে।</p>
+          <button
+            id="saveNoteBtn"
+            type="button"
+            class="px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-semibold hover:bg-rose-700 transition"
+          >
+            নোট সেভ করো
+          </button>
+        </div>
+      </div>
+
+      <!-- 4-Photo Heart / Collage Gallery -->
+      <div class="glass-card rounded-3xl p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-rose-950 flex items-center gap-2">
+              <span>🖼️</span>
+              <span>আমাদের ৪টি ছবির হার্ট গ্যালারি</span>
+            </h3>
+            <p class="text-xs sm:text-sm text-rose-700/75">
+              যেকোনো স্লটে ক্লিক করে নিজের পছন্দমতো ছবি বসাও—IndexedDB-তে পার্মানেন্ট সেভ থাকবে!
+            </p>
+          </div>
+          <span id="storageStatus" class="text-xs font-medium text-rose-700 bg-rose-100 px-3 py-1 rounded-full">
+            Permanent Storage Ready
+          </span>
+        </div>
+
+        <!-- 2x2 Heart Collage Grid -->
+        <div id="collageGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <!-- Slots generated by JS -->
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Hidden file input for photo slots -->
+  <input id="photoFileInput" type="file" accept="image/*" class="hidden" />
+
+  <!-- ==================== VIRTUAL HUG OVERLAY ==================== -->
+  <div id="hugModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-rose-950/45 backdrop-blur-sm p-4">
+    <div id="hugHeartsContainer" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+    <div class="relative glass-card rounded-3xl p-7 sm:p-9 max-w-sm w-full text-center animate-hug-pulse">
+      <div class="text-6xl mb-3">🧸💗🧸</div>
+      <h3 class="text-2xl font-bold text-rose-950">টাইট ভার্চুয়াল হাগ! 🤗</h3>
+      <p class="text-sm text-rose-800/80 mt-2">
+        সব ক্লান্তি ভুলে যাও—আমি সবসময় তোমার পাশেই আছি।
+      </p>
+      <button
+        id="closeHugBtn"
+        type="button"
+        class="mt-6 px-6 py-2.5 rounded-2xl bg-rose-600 text-white font-semibold hover:bg-rose-700 transition"
+      >
+        আবারও হাগ নাও / বন্ধ করো
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== SETTINGS MODAL ==================== -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-rose-950/45 backdrop-blur-sm p-4">
+    <div class="glass-card rounded-3xl p-6 sm:p-7 max-w-md w-full space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-bold text-rose-950">⚙️ সেটিংস</h3>
+        <button id="closeSettingsBtn" type="button" class="w-8 h-8 rounded-full bg-rose-100 text-rose-700 font-bold">✕</button>
+      </div>
+
+      <div>
+        <label for="newPasscodeInput" class="block text-sm font-semibold text-rose-900 mb-1">
+          নতুন পাসকোড (৪ সংখ্যার)
+        </label>
+        <input
+          id="newPasscodeInput"
+          type="text"
+          inputmode="numeric"
+          maxlength="4"
+          placeholder="যেমন: 1234"
+          class="w-full rounded-xl bg-white/85 border border-rose-200 px-3.5 py-2.5 text-rose-950 focus:outline-none focus:ring-2 focus:ring-rose-400"
+        />
+      </div>
+
+      <div>
+        <label for="customHintInput" class="block text-sm font-semibold text-rose-900 mb-1">
+          হিন্ট মেসেজ
+        </label>
+        <input
+          id="customHintInput"
+          type="text"
+          placeholder="হিন্ট লিখো..."
+          class="w-full rounded-xl bg-white/85 border border-rose-200 px-3.5 py-2.5 text-rose-950 focus:outline-none focus:ring-2 focus:ring-rose-400"
+        />
+      </div>
+
+      <p id="settingsMsg" class="text-xs font-semibold text-emerald-700 min-h-[1.25rem]"></p>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+        <button
+          id="resetAllDataBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-rose-100 text-rose-700 text-sm font-semibold hover:bg-rose-200 transition"
+        >
+          সব রিসেট করো
+        </button>
+
+        <button
+          id="saveSettingsBtn"
+          type="button"
+          class="px-5 py-2 rounded-xl bg-rose-600 text-white text-sm font-semibold hover:bg-rose-700 transition"
+        >
+          সেভ করো
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * Configuration & Constants
+     * =========================================================================
+     */
+    const STORAGE_KEYS = {
+      PASSCODE: 'romantic_app_passcode_v1',
+      HINT: 'romantic_app_hint_v1',
+      WISH_NOTE: 'romantic_app_wish_note_v1',
+      CAPTIONS: 'romantic_app_captions_v1',
+      MUTED: 'romantic_app_muted_v1'
+    };
+
+    const DEFAULT_PASSCODE = '1234';
+    const DEFAULT_HINT = 'হিন্ট: ডিফল্ট পাসকোড ১২৩৪ (সেটিংস থেকে বদলানো যাবে)';
+    const DEFAULT_NOTE =
+      'আমাদের প্রতিটি দিনই আমার কাছে সবচেয়ে প্রিয়। তোমার হাসি, খুনসুটি আর ভালোবাসা আমার পৃথিবীকে পূর্ণ করে রাখে। এভাবেই সারাজীবন পাশে থেকো! 💕';
+
+    const WRONG_MESSAGES = [
+      'আরে ধুর! এটা তো ভুল পাসকোড 😅',
+      'উঁহু! ঠিকমতো মনে করো তো 🙈',
+      'ভুল হয়েছে! বিয়ারটাও ঘাবড়ে গেছে 💦',
+      'এটা কি আমাদের সিক্রেট কোড? আরেকবার চেষ্টা করো 😜'
+    ];
+
+    const NO_BUTTON_MESSAGES = [
+      'আরে না বললে চলবে কেন? আবার ভাবো! 😜',
+      'পালাবো না তো, হ্যাঁ চাপো! 💖',
+      'বাটনটা একটু লাজুক, তাই সরে যাচ্ছে 🙈',
+      'শেষ পর্যন্ত হ্যাঁ-ই বলতে হবে! 🥰'
+    ];
+
+    const SLOT_LABELS = [
+      'প্রথম দেখা ✨',
+      'মিষ্টি হাসি 😊',
+      'একসাথে পথচলা 🌸',
+      'চিরদিনের ভালোবাসা 💗'
+    ];
+
+    // App State
+    const state = {
+      enteredCode: '',
+      passcode: localStorage.getItem(STORAGE_KEYS.PASSCODE) || DEFAULT_PASSCODE,
+      hint: localStorage.getItem(STORAGE_KEYS.HINT) || DEFAULT_HINT,
+      muted: localStorage.getItem(STORAGE_KEYS.MUTED) === 'true',
+      activeSlotIndex: null,
+      noDodgeCount: 0,
+      photos: [null, null, null, null],
+      captions: loadCaptions()
+    };
+
+    function loadCaptions() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.CAPTIONS);
+        const parsed = raw ? JSON.parse(raw) : null;
+        if (Array.isArray(parsed) && parsed.length === 4) return parsed;
+      } catch (e) {
+        console.warn('Caption parse fallback:', e);
+      }
+      return [...SLOT_LABELS];
+    }
+
+    /**
+     * =========================================================================
+     * Web Audio API Gentle Chime Synthesizer (no external audio files)
+     * =========================================================================
+     */
+    let audioCtx = null;
+    function playChime(type = 'soft') {
+      if (state.muted) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const notes =
+          type === 'unlock'
+            ? [523.25, 659.25, 783.99, 1046.5]
+            : type === 'error'
+            ? [260, 210]
+            : type === 'hug'
+            ? [587.33, 783.99, 987.77]
+            : [659.25];
+
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type === 'error' ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+
+          gain.gain.setValueAtTime(0.001, now + idx * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.09, now + idx * 0.09 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.09 + 0.45);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.09);
+          osc.stop(now + idx * 0.09 + 0.48);
+        });
+      } catch (err) {
+        console.warn('Audio chime skipped:', err);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * IndexedDB Permanent Photo Storage (with localStorage fallback)
+     * =========================================================================
+     */
+    const DB_NAME = 'RomanticCollageDB';
+    const STORE_NAME = 'photos';
+    let dbInstance = null;
+
+    function openPhotoDB() {
+      return new Promise((resolve) => {
+        if (!('indexedDB' in window)) return resolve(null);
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME);
+          }
+        };
+        req.onsuccess = (e) => {
+          dbInstance = e.target.result;
+          resolve(dbInstance);
+        };
+        req.onerror = () => resolve(null);
+      });
+    }
+
+    async function savePhotoToDB(slotIndex, dataUrl) {
+      const db = dbInstance || (await openPhotoDB());
+      if (db) {
+        try {
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            const store = tx.objectStore(STORE_NAME);
+            const req = dataUrl ? store.put(dataUrl, slotIndex) : store.delete(slotIndex);
+            req.onsuccess = () => resolve();
+            req.onerror = () => reject(req.error);
+          });
+          return true;
+        } catch (err) {
+          console.warn('IndexedDB write failed, trying localStorage fallback:', err);
+        }
+      }
+      try {
+        if (dataUrl) localStorage.setItem(`romantic_photo_${slotIndex}`, dataUrl);
+        else localStorage.removeItem(`romantic_photo_${slotIndex}`);
+        return true;
+      } catch (e) {
+        console.warn('Storage quota exceeded:', e);
+        return false;
+      }
+    }
+
+    async function loadAllPhotosFromDB() {
+      const db = dbInstance || (await openPhotoDB());
+      const results = [null, null, null, null];
+      if (db) {
+        try {
+          await Promise.all(
+            [0, 1, 2, 3].map(
+              (idx) =>
+                new Promise((resolve) => {
+                  const tx = db.transaction(STORE_NAME, 'readonly');
+                  const req = tx.objectStore(STORE_NAME).get(idx);
+                  req.onsuccess = () => {
+                    if (req.result) results[idx] = req.result;
+                    resolve();
+                  };
+                  req.onerror = () => resolve();
+                })
+            )
+          );
+          return results;
+        } catch (e) {
+          console.warn('IndexedDB read fallback:', e);
+        }
+      }
+      return [0, 1, 2, 3].map((idx) => localStorage.getItem(`romantic_photo_${idx}`) || null);
+    }
+
+    /**
+     * Compress uploaded image via Canvas so it stays crisp & compact for permanent storage
+     */
+    function compressImageFile(file, maxSize = 900, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('File read error'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Image load error'));
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxSize || height > maxSize) {
+              if (width > height) {
+                height = Math.round((height * maxSize) / width);
+                width = maxSize;
+              } else {
+                width = Math.round((width * maxSize) / height);
+                height = maxSize;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    /**
+     * =========================================================================
+     * Floating Balloons Generator
+     * =========================================================================
+     */
+    function createBalloons() {
+      const layer = document.getElementById('balloonLayer');
+      const colors = ['#fb7185', '#f472b6', '#fda4af', '#f9a8d4', '#e879f9'];
+      layer.innerHTML = '';
+
+      for (let i = 0; i < 9; i++) {
+        const color = colors[i % colors.length];
+        const left = Math.round((i / 9) * 92 + Math.random() * 5);
+        const dur = (11 + Math.random() * 8).toFixed(1) + 's';
+        const delay = (-Math.random() * 12).toFixed(1) + 's';
+        const scale = (0.72 + Math.random() * 0.45).toFixed(2);
+
+        const el = document.createElement('div');
+        el.className = 'balloon';
+        el.style.left = `${left}%`;
+        el.style.setProperty('--dur', dur);
+        el.style.setProperty('--delay', delay);
+        el.style.transform = `scale(${scale})`;
+
+        el.innerHTML = `
+          <svg width="64" height="96" viewBox="0 0 64 96">
+            <path d="M32 4 C14 4 4 19 4 35 C4 53 23 64 32 72 C41 64 60 53 60 35 C60 19 50 4 32 4 Z" fill="${color}" fill-opacity="0.82"/>
+            <ellipse cx="22" cy="23" rx="6" ry="11" transform="rotate(-22 22 23)" fill="#ffffff" fill-opacity="0.35"/>
+            <polygon points="28,72 36,72 32,77" fill="${color}"/>
+            <path d="M32 77 Q28 86 34 95" stroke="#e11d48" stroke-opacity="0.45" stroke-width="1.5" fill="none"/>
+          </svg>
+        `;
+        layer.appendChild(el);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * Lock Screen & Animated Bear Logic
+     * =========================================================================
+     */
+    function buildKeypad() {
+      const keypad = document.getElementById('keypad');
+      keypad.innerHTML = '';
+      const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', '✓'];
+
+      keys.forEach((key) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = key;
+        btn.className =
+          'h-14 rounded-2xl font-bold text-lg transition active:scale-95 ' +
+          (key === '✓'
+            ? 'bg-rose-600 text-white shadow-md shadow-rose-500/25 hover:bg-rose-700'
+            : key === '⌫'
+            ? 'bg-rose-100 text-rose-800 hover:bg-rose-200'
+            : 'bg-white/90 text-rose-950 border border-rose-100 shadow-sm hover:bg-rose-50');
+
+        btn.addEventListener('click', () => handleKeyPress(key));
+        keypad.appendChild(btn);
+      });
+    }
+
+    function updateBearReaction(mode = 'idle') {
+      const paws = document.getElementById('bearPaws');
+      const eyes = document.getElementById('bearEyes');
+      const wrongEyes = document.getElementById('bearWrongEyes');
+      const mouth = document.getElementById('bearMouth');
+
+      if (mode === 'typing') {
+        paws.classList.remove('hidden-paw');
+        paws.classList.add('covering');
+        wrongEyes.setAttribute('opacity', '0');
+        eyes.setAttribute('opacity', '1');
+      } else if (mode === 'wrong') {
+        paws.classList.remove('covering');
+        paws.classList.add('hidden-paw');
+        eyes.setAttribute('opacity', '0');
+        wrongEyes.setAttribute('opacity', '1');
+        mouth.setAttribute('d', 'M88 131 Q100 123 112 131');
+      } else if (mode === 'happy') {
+        paws.classList.remove('covering');
+        paws.classList.add('hidden-paw');
+        eyes.setAttribute('opacity', '1');
+        wrongEyes.setAttribute('opacity', '0');
+        mouth.setAttribute('d', 'M85 122 Q100 140 115 122');
+      } else {
+        paws.classList.remove('covering');
+        paws.classList.add('hidden-paw');
+        eyes.setAttribute('opacity', '1');
+        wrongEyes.setAttribute('opacity', '0');
+        mouth.setAttribute('d', 'M88 124 Q100 135 112 124');
+      }
+    }
+
+    function updateDots() {
+      const dots = document.querySelectorAll('.pass-dot');
+      dots.forEach((dot, i) => {
+        if (i < state.enteredCode.length) {
+          dot.classList.add('bg-rose-500', 'scale-110', 'border-rose-500');
+          dot.classList.remove('bg-white');
+        } else {
+          dot.classList.remove('bg-rose-500', 'scale-110', 'border-rose-500');
+          dot.classList.add('bg-white');
+        }
+      });
+    }
+
+    function handleKeyPress(key) {
+      const feedback = document.getElementById('lockFeedback');
+      const lockScreen = document.getElementById('lockScreen');
+
+      if (key === '⌫') {
+        state.enteredCode = state.enteredCode.slice(0, -1);
+        updateDots();
+        updateBearReaction(state.enteredCode.length > 0 ? 'typing' : 'idle');
+        feedback.textContent = '';
+        return;
+      }
+
+      if (key === '✓') {
+        verifyPasscode();
+        return;
+      }
+
+      if (state.enteredCode.length >= 4) return;
+      state.enteredCode += key;
+      updateDots();
+      updateBearReaction('typing');
+      playChime('soft');
+      feedback.textContent = '';
+
+      if (state.enteredCode.length === 4) {
+        setTimeout(verifyPasscode, 220);
+      }
+    }
+
+    function verifyPasscode() {
+      const feedback = document.getElementById('lockFeedback');
+      const lockScreen = document.getElementById('lockScreen');
+
+      if (state.enteredCode === state.passcode) {
+        updateBearReaction('happy');
+        feedback.className = 'min-h-[1.5rem] text-sm font-semibold text-emerald-700 mb-3';
+        feedback.textContent = 'দারুণ! একদম ঠিক পাসকোড 💖';
+        playChime('unlock');
+
+        setTimeout(() => {
+          switchScreen('promptScreen');
+          state.enteredCode = '';
+          updateDots();
+          feedback.textContent = '';
+        }, 650);
+      } else {
+        const msg = WRONG_MESSAGES[Math.floor(Math.random() * WRONG_MESSAGES.length)];
+        feedback.className = 'min-h-[1.5rem] text-sm font-semibold text-rose-600 mb-3';
+        feedback.textContent = msg;
+        updateBearReaction('wrong');
+        playChime('error');
+
+        lockScreen.classList.remove('animate-shake');
+        void lockScreen.offsetWidth;
+        lockScreen.classList.add('animate-shake');
+
+        state.enteredCode = '';
+        updateDots();
+      }
+    }
+
+    /**
+     * =========================================================================
+     * Screen Navigation & Playful No Button
+     * =========================================================================
+     */
+    function switchScreen(targetId) {
+      ['lockScreen', 'promptScreen', 'celebrationScreen'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (id === targetId) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+    }
+
+    function dodgeNoButton() {
+      const arena = document.getElementById('promptArena');
+      const noBtn = document.getElementById('noBtn');
+      const msgEl = document.getElementById('noFunnyMsg');
+
+      state.noDodgeCount += 1;
+      msgEl.textContent = NO_BUTTON_MESSAGES[(state.noDodgeCount - 1) % NO_BUTTON_MESSAGES.length];
+
+      const arenaRect = arena.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const maxX = Math.max(10, arenaRect.width - btnRect.width - 12);
+      const maxY = Math.max(10, arenaRect.height - btnRect.height - 10);
+
+      const nextX = Math.random() * maxX;
+      const nextY = Math.random() * maxY;
+
+      noBtn.style.position = 'absolute';
+      noBtn.style.left = `${nextX}px`;
+      noBtn.style.top = `${nextY}px`;
+      const scale = Math.max(0.68, 1 - state.noDodgeCount * 0.06);
+      noBtn.style.transform = `scale(${scale})`;
+      playChime('soft');
+    }
+
+    /**
+     * =========================================================================
+     * 4-Photo Heart Collage Gallery
+     * =========================================================================
+     */
+    function renderCollageGallery() {
+      const grid = document.getElementById('collageGrid');
+      grid.innerHTML = '';
+
+      [0, 1, 2, 3].forEach((idx) => {
+        const photo = state.photos[idx];
+        const caption = state.captions[idx] || SLOT_LABELS[idx];
+
+        const card = document.createElement('div');
+        card.className =
+          'rounded-2xl bg-white/75 border border-rose-100 p-4 flex flex-col items-center text-center shadow-sm';
+
+        card.innerHTML = `
+          <div class="relative w-48 h-48 sm:w-52 sm:h-52 flex items-center justify-center">
+            <div class="heart-mask w-full h-full bg-rose-100/90 flex items-center justify-center overflow-hidden relative">
+              ${
+                photo
+                  ? `<img src="${photo}" alt="${caption}" class="w-full h-full object-cover" />`
+                  : `<div class="flex flex-col items-center justify-center text-rose-500 px-4">
+                       <span class="text-3xl mb-1">📷</span>
+                       <span class="text-xs font-semibold">ছবি বসাও #${idx + 1}</span>
+                     </div>`
+              }
+            </div>
+          </div>
+
+          <input
+            type="text"
+            value="${escapeHtml(caption)}"
+            data-caption-idx="${idx}"
+            aria-label="ছবি ${idx + 1} এর ক্যাপশন"
+            class="caption-input mt-3 w-full max-w-[230px] text-center text-sm font-medium text-rose-900 bg-rose-50/80 border border-rose-200/70 rounded-xl px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-rose-300"
+          />
+
+          <div class="mt-3 flex items-center gap-2">
+            <button
+              type="button"
+              data-upload-idx="${idx}"
+              class="upload-slot-btn px-3.5 py-1.5 rounded-xl bg-rose-500 text-white text-xs font-semibold hover:bg-rose-600 transition"
+            >
+              ${photo ? 'ছবি বদলাও' : 'ছবি আপলোড'}
+            </button>
+            ${
+              photo
+                ? `<button
+                     type="button"
+                     data-remove-idx="${idx}"
+                     class="remove-slot-btn px-3 py-1.5 rounded-xl bg-rose-100 text-rose-700 text-xs font-semibold hover:bg-rose-200 transition"
+                   >
+                     মুছে ফেলো
+                   </button>`
+                : ''
+            }
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+
+      // Bind upload buttons
+      grid.querySelectorAll('.upload-slot-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeSlotIndex = Number(btn.dataset.uploadIdx);
+          document.getElementById('photoFileInput').click();
+        });
+      });
+
+      // Bind remove buttons
+      grid.querySelectorAll('.remove-slot-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const idx = Number(btn.dataset.removeIdx);
+          state.photos[idx] = null;
+          await savePhotoToDB(idx, null);
+          renderCollageGallery();
+        });
+      });
+
+      // Bind caption inputs
+      grid.querySelectorAll('.caption-input').forEach((input) => {
+        input.addEventListener('change', () => {
+          const idx = Number(input.dataset.captionIdx);
+          state.captions[idx] = input.value.trim() || SLOT_LABELS[idx];
+          localStorage.setItem(STORAGE_KEYS.CAPTIONS, JSON.stringify(state.captions));
+        });
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    /**
+     * =========================================================================
+     * Virtual Hug Modal & Floating Hearts
+     * =========================================================================
+     */
+    let hugInterval = null;
+    function spawnHugHeart() {
+      const container = document.getElementById('hugHeartsContainer');
+      const hearts = ['💖', '💗', '💕', '🧸', '❤️'];
+      const el = document.createElement('span');
+      el.className = 'hug-heart text-2xl sm:text-3xl';
+      el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+      el.style.left = `${10 + Math.random() * 80}%`;
+      el.style.bottom = `${5 + Math.random() * 25}%`;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 1850);
+    }
+
+    function openVirtualHug() {
+      const modal = document.getElementById('hugModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      playChime('hug');
+      for (let i = 0; i < 8; i++) setTimeout(spawnHugHeart, i * 120);
+      clearInterval(hugInterval);
+      hugInterval = setInterval(spawnHugHeart, 380);
+    }
+
+    function closeVirtualHug() {
+      const modal = document.getElementById('hugModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      clearInterval(hugInterval);
+    }
+
+    /**
+     * =========================================================================
+     * Initialization & Event Listeners
+     * =========================================================================
+     */
+    async function initApp() {
+      createBalloons();
+      buildKeypad();
+
+      // Load hint & wish note
+      document.getElementById('hintText').textContent = state.hint;
+      const noteInput = document.getElementById('wishNoteInput');
+      noteInput.value = localStorage.getItem(STORAGE_KEYS.WISH_NOTE) || DEFAULT_NOTE;
+
+      // Sync sound button
+      updateSoundUI();
+
+      // Load permanent photos from IndexedDB
+      state.photos = await loadAllPhotosFromDB();
+      renderCollageGallery();
+
+      // Wish note auto-save & manual save
+      const badge = document.getElementById('noteSavedBadge');
+      const saveNote = () => {
+        localStorage.setItem(STORAGE_KEYS.WISH_NOTE, noteInput.value);
+        badge.textContent = 'সেভ করা আছে ✓';
+        badge.className = 'text-xs font-medium text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full';
+      };
+      noteInput.addEventListener('input', () => {
+        badge.textContent = 'সেভ হচ্ছে...';
+        clearTimeout(noteInput._timer);
+        noteInput._timer = setTimeout(saveNote, 400);
+      });
+      document.getElementById('saveNoteBtn').addEventListener('click', () => {
+        saveNote();
+        playChime('soft');
+      });
+
+      // Photo file upload handler
+      document.getElementById('photoFileInput').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        const idx = state.activeSlotIndex;
+        e.target.value = '';
+        if (!file || idx === null) return;
+
+        const statusEl = document.getElementById('storageStatus');
+        statusEl.textContent = 'ছবি সেভ হচ্ছে...';
+        try {
+          const compressed = await compressImageFile(file);
+          state.photos[idx] = compressed;
+          const ok = await savePhotoToDB(idx, compressed);
+          renderCollageGallery();
+          statusEl.textContent = ok ? 'Permanent Storage Ready' : 'Storage Limit Warning';
+          playChime('soft');
+        } catch (err) {
+          console.error(err);
+          statusEl.textContent = 'ছবি লোড করা যায়নি';
+        }
+      });
+
+      // Prompt Yes / No buttons
+      document.getElementById('yesBtn').addEventListener('click', () => {
+        playChime('unlock');
+        switchScreen('celebrationScreen');
+      });
+
+      const noBtn = document.getElementById('noBtn');
+      noBtn.addEventListener('mouseenter', dodgeNoButton);
+      noBtn.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        dodgeNoButton();
+      }, { passive: false });
+      noBtn.addEventListener('click', dodgeNoButton);
+
+      // Virtual Hug & Lock again
+      document.getElementById('virtualHugBtn').addEventListener('click', openVirtualHug);
+      document.getElementById('closeHugBtn').addEventListener('click', closeVirtualHug);
+      document.getElementById('lockAgainBtn').addEventListener('click', () => {
+        state.enteredCode = '';
+        updateDots();
+        updateBearReaction('idle');
+        switchScreen('lockScreen');
+      });
+
+      // Sound toggle
+      document.getElementById('soundToggleBtn').addEventListener('click', () => {
+        state.muted = !state.muted;
+        localStorage.setItem(STORAGE_KEYS.MUTED, String(state.muted));
+        updateSoundUI();
+      });
+
+      // Settings modal
+      const settingsModal = document.getElementById('settingsModal');
+      document.getElementById('openSettingsBtn').addEventListener('click', () => {
+        document.getElementById('newPasscodeInput').value = state.passcode;
+        document.getElementById('customHintInput').value = state.hint;
+        document.getElementById('settingsMsg').textContent = '';
+        settingsModal.classList.remove('hidden');
+        settingsModal.classList.add('flex');
+      });
+
+      document.getElementById('closeSettingsBtn').addEventListener('click', () => {
+        settingsModal.classList.add('hidden');
+        settingsModal.classList.remove('flex');
+      });
+
+      document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+        const code = document.getElementById('newPasscodeInput').value.trim();
+        const hint = document.getElementById('customHintInput').value.trim();
+        const msg = document.getElementById('settingsMsg');
+
+        if (!/^\d{4}$/.test(code)) {
+          msg.className = 'text-xs font-semibold text-rose-600 min-h-[1.25rem]';
+          msg.textContent = 'পাসকোড অবশ্যই ৪ সংখ্যার হতে হবে!';
+          return;
+        }
+
+        state.passcode = code;
+        state.hint = hint || DEFAULT_HINT;
+        localStorage.setItem(STORAGE_KEYS.PASSCODE, state.passcode);
+        localStorage.setItem(STORAGE_KEYS.HINT, state.hint);
+        document.getElementById('hintText').textContent = state.hint;
+
+        msg.className = 'text-xs font-semibold text-emerald-700 min-h-[1.25rem]';
+        msg.textContent = 'সেটিংস সেভ হয়ে গেছে! ✓';
+        playChime('soft');
+      });
+
+      document.getElementById('resetAllDataBtn').addEventListener('click', async () => {
+        Object.values(STORAGE_KEYS).forEach((k) => localStorage.removeItem(k));
+        [0, 1, 2, 3].forEach((i) => localStorage.removeItem(`romantic_photo_${i}`));
+        state.passcode = DEFAULT_PASSCODE;
+        state.hint = DEFAULT_HINT;
+        state.captions = [...SLOT_LABELS];
+        state.photos = [null, null, null, null];
+        for (let i = 0; i < 4; i++) await savePhotoToDB(i, null);
+
+        document.getElementById('hintText').textContent = state.hint;
+        document.getElementById('wishNoteInput').value = DEFAULT_NOTE;
+        renderCollageGallery();
+
+        const msg = document.getElementById('settingsMsg');
+        msg.className = 'text-xs font-semibold text-emerald-700 min-h-[1.25rem]';
+        msg.textContent = 'সব ডিফল্ট অবস্থায় রিসেট হয়েছে!';
+      });
+
+      // Physical keyboard support for lock screen
+      window.addEventListener('keydown', (e) => {
+        const lockVisible = !document.getElementById('lockScreen').classList.contains('hidden');
+        if (!lockVisible) return;
+        if (/^[0-9]$/.test(e.key)) handleKeyPress(e.key);
+        else if (e.key === 'Backspace') handleKeyPress('⌫');
+        else if (e.key === 'Enter') handleKeyPress('✓');
+      });
+    }
+
+    function updateSoundUI() {
+      document.getElementById('soundIcon').textContent = state.muted ? '🔇' : '🔊';
+      document.getElementById('soundLabel').textContent = state.muted ? 'সাউন্ড অফ' : 'সাউন্ড অন';
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
+```
